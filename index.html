@@ -3,178 +3,356 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>班級午餐動線引導看板</title>
+  <title>班級午餐打菜與代班補還管理系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center justify-center p-6 select-none font-sans">
-
-  <div class="w-full max-w-4xl flex justify-between items-center bg-slate-800/80 px-6 py-4 rounded-2xl shadow-lg border border-slate-700 mb-6">
-    <div class="flex items-center gap-3">
-      <span class="text-2xl">🍱</span>
-      <span class="text-xl font-bold text-amber-400">午餐動線節奏引導</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <label for="daySelect" class="text-slate-300 font-medium">切換星期：</label>
-      <select id="daySelect" class="bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg border border-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-400">
-        <option value="1">星期一（第 1 組起始）</option>
-        <option value="2">星期二（第 2 組起始）</option>
-        <option value="3">星期三（第 3 組起始）</option>
-        <option value="4">星期四（第 4 組起始）</option>
-        <option value="5">星期五（第 5 組起始）</option>
-      </select>
-    </div>
-  </div>
-
-  <main class="w-full max-w-4xl bg-slate-800 border-2 border-slate-700 rounded-3xl p-8 sm:p-12 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 sm:p-8 font-sans">
+  <div id="app" class="max-w-5xl mx-auto">
     
-    <div id="stepBadge" class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-4 py-1.5 rounded-full text-base sm:text-lg font-bold mb-4 tracking-wider">
-      步驟 1 / 6
+    <header class="flex flex-col sm:flex-row justify-between items-center bg-slate-800 border border-slate-700 p-5 rounded-2xl shadow-lg mb-6 gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🍱</span>
+        <div>
+          <h1 class="text-2xl font-black text-amber-400">班級午餐打菜與代班管理</h1>
+          <p class="text-xs text-slate-400">主食・主菜・副菜・蔬菜・湯品・水果 ｜ 代班欠還紀錄追蹤</p>
+        </div>
+      </div>
+
+      <div class="flex bg-slate-900 p-1.5 rounded-xl border border-slate-700">
+        <button 
+          v-for="(dayName, idx) in ['週一', '週二', '週三', '週四', '週五']" 
+          :key="idx"
+          @click="selectDay(idx + 1)"
+          :class="currentDay === (idx + 1) ? 'bg-amber-500 text-slate-950 font-bold shadow' : 'text-slate-400 hover:text-white'"
+          class="px-3.5 py-1.5 rounded-lg text-sm transition">
+          {{ dayName }}
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <section class="lg:col-span-7 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+        <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-700">
+          <span class="text-lg font-bold text-white">{{ dayTitle }} 打菜組名單</span>
+          <button @click="resetDayDefault" class="text-xs text-slate-400 hover:text-amber-400 transition underline">
+            恢復本日預設輪值座號
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div 
+            v-for="(job, index) in currentDutyList" 
+            :key="index"
+            class="flex items-center justify-between bg-slate-700/60 border border-slate-600/70 p-3.5 rounded-xl hover:border-slate-500 transition">
+            
+            <div class="flex items-center gap-3 w-1/3">
+              <span class="text-xl">{{ job.icon }}</span>
+              <span class="font-bold text-slate-200">{{ job.role }}</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400">座號:</span>
+              <input 
+                type="number" 
+                v-model.number="job.studentNo" 
+                @change="saveDuties"
+                class="w-16 bg-slate-900 border border-slate-600 text-amber-300 font-black text-center py-1 rounded-lg focus:ring-2 focus:ring-amber-400 focus:outline-none text-base">
+              <span class="text-xs text-slate-400">號</span>
+            </div>
+
+            <div>
+              <button 
+                @click="openSubstituteModal(job)"
+                class="bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-xs px-3 py-1.5 rounded-lg transition font-medium">
+                請假代班
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 bg-slate-900/60 rounded-xl border border-slate-700/60 text-xs text-slate-400 flex items-center gap-2">
+          <span>💡</span>
+          <span>點擊座號可直接修改。如遇請假請按「請假代班」，將自動記下欠班紀錄。</span>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-700">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <span>📋</span> 代班欠還記錄表
+            </h2>
+            <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">
+              未還：{{ pendingDebtsCount }} 筆
+            </span>
+          </div>
+
+          <div v-if="debtList.length === 0" class="text-center py-12 text-slate-500 text-sm">
+            目前沒有任何代班欠還記錄 🎉
+          </div>
+
+          <div v-else class="space-y-2.5 max-h-[390px] overflow-y-auto pr-1">
+            <div 
+              v-for="record in debtList" 
+              :key="record.id" 
+              :class="record.resolved ? 'bg-slate-900/40 border-slate-800 opacity-60' : 'bg-slate-700/80 border-slate-600'"
+              class="p-3 rounded-xl border flex items-center justify-between transition">
+              
+              <div class="text-xs space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-rose-300">{{ record.absentNo }} 號 (請假)</span>
+                  <span class="text-slate-400">➔</span>
+                  <span class="font-bold text-emerald-300">{{ record.subNo }} 號 (代班)</span>
+                </div>
+                <div class="text-slate-400">
+                  {{ record.date }} ｜ {{ record.role }}
+                </div>
+              </div>
+
+              <div class="flex items-center">
+                <button 
+                  v-if="!record.resolved"
+                  @click="resolveDebt(record.id)"
+                  class="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 text-xs px-2.5 py-1 rounded-lg transition font-medium">
+                  確認補還
+                </button>
+                <span v-else class="text-xs text-slate-500 font-medium">
+                  已補還 ✔
+                </span>
+                <button @click="deleteDebt(record.id)" title="刪除此紀錄" class="ml-2 text-slate-500 hover:text-rose-400 text-xs px-1">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          v-if="debtList.some(r => r.resolved)"
+          @click="clearResolvedDebts" 
+          class="mt-4 w-full py-1.5 bg-slate-700/40 hover:bg-slate-700 text-slate-400 hover:text-slate-200 text-xs rounded-lg transition border border-slate-700">
+          清除已補還的歷史紀錄
+        </button>
+      </section>
+
     </div>
 
-    <h1 id="mainAction" class="text-4xl sm:text-6xl font-black text-white mb-4 tracking-tight leading-tight transition-all duration-300">
-      第 1 組 離座洗手 ➔ 抬餐桶
-    </h1>
+    <div v-if="modal.show" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="bg-slate-800 border border-slate-600 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <h3 class="text-xl font-bold text-white mb-2">登記請假代班</h3>
+        <p class="text-xs text-slate-400 mb-4">系統將自動把今日負責人換成頂替同學，並寫入欠班紀錄。</p>
 
-    <p id="subNotice" class="text-xl sm:text-2xl font-medium text-emerald-400 mb-6 min-h-[36px]">
-      其餘組別在座位安靜等待
-    </p>
+        <div class="space-y-4 text-sm">
+          <div>
+            <label class="block text-slate-400 mb-1">代班工作項目</label>
+            <div class="font-bold text-amber-400 bg-slate-900 p-2.5 rounded-lg border border-slate-700 flex items-center gap-2">
+              <span>{{ modal.job?.icon }}</span>
+              <span>{{ modal.job?.role }}</span>
+            </div>
+          </div>
 
-    <div class="w-full bg-slate-700/50 border border-slate-600/60 rounded-xl py-3 px-6 text-slate-300 text-base sm:text-lg font-medium flex items-center justify-center gap-2">
-      <span>💡</span>
-      <span><strong>溫馨提醒：</strong>打完菜的同學請回座<b>直接開動</b>，不需等待全班。</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-400 mb-1">請假同學座號</label>
+              <input 
+                type="number" 
+                v-model.number="modal.absentNo" 
+                class="w-full bg-slate-900 border border-slate-600 text-rose-300 font-bold p-2.5 rounded-lg text-center focus:ring-2 focus:ring-rose-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">頂替代班座號</label>
+              <input 
+                type="number" 
+                v-model.number="modal.subNo" 
+                placeholder="輸入座號"
+                class="w-full bg-slate-900 border border-slate-600 text-emerald-300 font-bold p-2.5 rounded-lg text-center focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 mt-6">
+          <button @click="modal.show = false" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 text-xs rounded-xl font-medium transition">
+            取消
+          </button>
+          <button @click="confirmSubstitution" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs rounded-xl font-bold transition">
+            確認頂替並記帳
+          </button>
+        </div>
+      </div>
     </div>
-  </main>
 
-  <div class="w-full max-w-4xl flex items-center justify-center gap-4 mt-8">
-    <button id="prevBtn" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-2xl shadow transition flex items-center gap-2">
-      ◀ 上一步
-    </button>
-    <button id="nextBtn" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-900 font-extrabold text-lg py-3.5 px-8 rounded-2xl shadow-lg transition flex items-center gap-2">
-      下一步 ▶
-    </button>
-    <button id="resetBtn" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-300 font-bold py-3.5 px-6 rounded-2xl shadow transition">
-      ↺ 重新開始
-    </button>
-  </div>
-
-  <div class="text-slate-500 text-xs mt-4">
-    鍵盤快捷鍵：[空白鍵 / 右方向鍵] 下一步 ｜ [左方向鍵] 上一步
   </div>
 
   <script>
-    const daySelect = document.getElementById('daySelect');
-    const stepBadge = document.getElementById('stepBadge');
-    const mainAction = document.getElementById('mainAction');
-    const subNotice = document.getElementById('subNotice');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const resetBtn = document.getElementById('resetBtn');
+    const { createApp, ref, computed, onMounted } = Vue;
 
-    let currentStep = 0;
+    createApp({
+      setup() {
+        const currentDay = ref(1);
 
-    // 依星期幾計算組別順序 (5 組輪替)
-    function getGroupOrder(day) {
-      const base = [1, 2, 3, 4, 5];
-      const startIndex = (day - 1) % 5;
-      return [...base.slice(startIndex), ...base.slice(0, startIndex)];
-    }
+        // 週一至週五預設輪值名單（6 個項目：主食、主菜、副菜、蔬菜、湯品、水果）
+        const defaultDutyData = {
+          1: [
+            { role: '主食', studentNo: 1, icon: '🍚' },
+            { role: '主菜', studentNo: 2, icon: '🍗' },
+            { role: '副菜', studentNo: 3, icon: '🥕' },
+            { role: '蔬菜', studentNo: 4, icon: '🥬' },
+            { role: '湯品', studentNo: 5, icon: '🥣' },
+            { role: '水果/附餐', studentNo: 6, icon: '🍎' }
+          ],
+          2: [
+            { role: '主食', studentNo: 7, icon: '🍚' },
+            { role: '主菜', studentNo: 8, icon: '🍗' },
+            { role: '副菜', studentNo: 9, icon: '🥕' },
+            { role: '蔬菜', studentNo: 10, icon: '🥬' },
+            { role: '湯品', studentNo: 11, icon: '🥣' },
+            { role: '水果/附餐', studentNo: 12, icon: '🥛' }
+          ],
+          3: [
+            { role: '主食', studentNo: 13, icon: '🍚' },
+            { role: '主菜', studentNo: 14, icon: '🍗' },
+            { role: '副菜', studentNo: 15, icon: '🥕' },
+            { role: '蔬菜', studentNo: 16, icon: '🥬' },
+            { role: '湯品', studentNo: 17, icon: '🥣' },
+            { role: '水果/附餐', studentNo: 18, icon: '🥪' }
+          ],
+          4: [
+            { role: '主食', studentNo: 19, icon: '🍚' },
+            { role: '主菜', studentNo: 20, icon: '🍗' },
+            { role: '副菜', studentNo: 21, icon: '🥕' },
+            { role: '蔬菜', studentNo: 22, icon: '🥬' },
+            { role: '湯品', studentNo: 23, icon: '🥣' },
+            { role: '水果/附餐', studentNo: 24, icon: '🍎' }
+          ],
+          5: [
+            { role: '主食', studentNo: 25, icon: '🍚' },
+            { role: '主菜', studentNo: 26, icon: '🍗' },
+            { role: '副菜', studentNo: 27, icon: '🥕' },
+            { role: '蔬菜', studentNo: 28, icon: '🥬' },
+            { role: '湯品', studentNo: 29, icon: '🥣' },
+            { role: '水果/附餐', studentNo: 30, icon: '🍌' }
+          ]
+        };
 
-    function getSteps() {
-      const day = parseInt(daySelect.value, 10);
-      const [g1, g2, g3, g4, g5] = getGroupOrder(day);
+        const dayNames = { 1: '星期一', 2: '星期二', 3: '星期三', 4: '星期四', 5: '星期五' };
 
-      return [
-        {
-          badge: "準備階段",
-          action: `第 ${g1} 組 離座洗手 ➔ 抬餐桶 / 就位打菜`,
-          notice: "其他組別請在座位安靜等待"
-        },
-        {
-          badge: "第 1 波取餐",
-          action: `第 ${g2} 組 離座洗手 ➔ 前往排隊打菜`,
-          notice: `第 ${g1} 組打菜就位完畢 ｜ 打完菜者回座直接開動`
-        },
-        {
-          badge: "第 2 波取餐",
-          action: `第 ${g3} 組 離座洗手 ➔ 前往排隊打菜`,
-          notice: `第 ${g2} 組打菜中 ｜ 打完菜者回座直接開動`
-        },
-        {
-          badge: "第 3 波取餐",
-          action: `第 ${g4} 組 離座洗手 ➔ 前往排隊打菜`,
-          notice: `第 ${g3} 組打菜中 ｜ 打完菜者回座直接開動`
-        },
-        {
-          badge: "第 4 波取餐",
-          action: `第 ${g5} 組 離座洗手 ➔ 前往排隊打菜`,
-          notice: `第 ${g4} 組打菜中 ｜ 打完菜者回座直接開動`
-        },
-        {
-          badge: "全班用餐中",
-          action: `全班取餐完畢，專心用餐 🍱`,
-          notice: `12:20 準時收拾 ｜ 打菜組抬餐桶 ｜ 值日生整理餐車`
+        const dutiesState = ref({});
+        const debtList = ref([]);
+        const modal = ref({ show: false, job: null, absentNo: null, subNo: null });
+
+        // 4. LocalStorage 自動儲存與載入
+        onMounted(() => {
+          const today = new Date().getDay();
+          currentDay.value = (today >= 1 && today <= 5) ? today : 1;
+
+          const savedDuties = localStorage.getItem('class_lunch_duties_v2');
+          dutiesState.value = savedDuties ? JSON.parse(savedDuties) : JSON.parse(JSON.stringify(defaultDutyData));
+
+          const savedDebts = localStorage.getItem('class_lunch_debts_v2');
+          debtList.value = savedDebts ? JSON.parse(savedDebts) : [];
+        });
+
+        const currentDutyList = computed(() => dutiesState.value[currentDay.value] || []);
+        const dayTitle = computed(() => dayNames[currentDay.value]);
+        const pendingDebtsCount = computed(() => debtList.value.filter(d => !d.resolved).length);
+
+        function selectDay(day) {
+          currentDay.value = day;
         }
-      ];
-    }
 
-    function render() {
-      const steps = getSteps();
-      const s = steps[currentStep];
+        function saveDuties() {
+          localStorage.setItem('class_lunch_duties_v2', JSON.stringify(dutiesState.value));
+        }
 
-      stepBadge.textContent = `${s.badge}（${currentStep + 1} / ${steps.length}）`;
-      mainAction.textContent = s.action;
-      subNotice.textContent = s.notice;
+        function saveDebts() {
+          localStorage.setItem('class_lunch_debts_v2', JSON.stringify(debtList.value));
+        }
 
-      prevBtn.disabled = (currentStep === 0);
-      prevBtn.classList.toggle('opacity-50', currentStep === 0);
-      prevBtn.classList.toggle('cursor-not-allowed', currentStep === 0);
+        function resetDayDefault() {
+          if (confirm(`確定要將【${dayTitle.value}】的工作名單恢復為預設座號嗎？`)) {
+            dutiesState.value[currentDay.value] = JSON.parse(JSON.stringify(defaultDutyData[currentDay.value]));
+            saveDuties();
+          }
+        }
 
-      if (currentStep === steps.length - 1) {
-        nextBtn.textContent = "已完成 ✔";
-        nextBtn.classList.replace('bg-amber-500', 'bg-emerald-500');
-      } else {
-        nextBtn.textContent = "下一步 ▶";
-        nextBtn.classList.replace('bg-emerald-500', 'bg-amber-500');
+        // 開啟請假代班視窗
+        function openSubstituteModal(job) {
+          modal.value = {
+            show: true,
+            job: job,
+            absentNo: job.studentNo,
+            subNo: null
+          };
+        }
+
+        // 確認代班
+        function confirmSubstitution() {
+          if (!modal.value.subNo || modal.value.subNo === modal.value.absentNo) {
+            alert('請輸入有效的頂替代班座號！');
+            return;
+          }
+
+          // 更換當日負責人座號
+          modal.value.job.studentNo = modal.value.subNo;
+          saveDuties();
+
+          // 寫入代班欠額紀錄
+          const today = new Date();
+          const todayStr = `${today.getMonth() + 1}/${today.getDate()} (${dayNames[currentDay.value]})`;
+          debtList.value.unshift({
+            id: Date.now(),
+            date: todayStr,
+            role: modal.value.job.role,
+            absentNo: modal.value.absentNo,
+            subNo: modal.value.subNo,
+            resolved: false
+          });
+          saveDebts();
+
+          modal.value.show = false;
+        }
+
+        // 確認補還
+        function resolveDebt(id) {
+          const item = debtList.value.find(d => d.id === id);
+          if (item) {
+            item.resolved = true;
+            saveDebts();
+          }
+        }
+
+        // 刪除紀錄
+        function deleteDebt(id) {
+          debtList.value = debtList.value.filter(d => d.id !== id);
+          saveDebts();
+        }
+
+        // 清除已補還紀錄
+        function clearResolvedDebts() {
+          debtList.value = debtList.value.filter(d => !d.resolved);
+          saveDebts();
+        }
+
+        return {
+          currentDay,
+          dayTitle,
+          currentDutyList,
+          debtList,
+          pendingDebtsCount,
+          modal,
+          selectDay,
+          saveDuties,
+          resetDayDefault,
+          openSubstituteModal,
+          confirmSubstitution,
+          resolveDebt,
+          deleteDebt,
+          clearResolvedDebts
+        };
       }
-    }
-
-    nextBtn.addEventListener('click', () => {
-      const steps = getSteps();
-      if (currentStep < steps.length - 1) {
-        currentStep++;
-        render();
-      }
-    });
-
-    prevBtn.addEventListener('click', () => {
-      if (currentStep > 0) {
-        currentStep--;
-        render();
-      }
-    });
-
-    resetBtn.addEventListener('click', () => {
-      currentStep = 0;
-      render();
-    });
-
-    daySelect.addEventListener('change', () => {
-      currentStep = 0;
-      render();
-    });
-
-    // 鍵盤空白鍵 / 方向鍵支援
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' || e.code === 'ArrowRight') {
-        e.preventDefault();
-        nextBtn.click();
-      } else if (e.code === 'ArrowLeft') {
-        e.preventDefault();
-        prevBtn.click();
-      }
-    });
-
-    render();
+    }).mount('#app');
   </script>
 </body>
 </html>

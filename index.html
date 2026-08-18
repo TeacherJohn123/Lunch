@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班級午餐動線引導看板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center justify-center p-6 select-none font-sans">
+
+  <div class="w-full max-w-4xl flex justify-between items-center bg-slate-800/80 px-6 py-4 rounded-2xl shadow-lg border border-slate-700 mb-6">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl">🍱</span>
+      <span class="text-xl font-bold text-amber-400">午餐動線節奏引導</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <label for="daySelect" class="text-slate-300 font-medium">切換星期：</label>
+      <select id="daySelect" class="bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg border border-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-400">
+        <option value="1">星期一（第 1 組起始）</option>
+        <option value="2">星期二（第 2 組起始）</option>
+        <option value="3">星期三（第 3 組起始）</option>
+        <option value="4">星期四（第 4 組起始）</option>
+        <option value="5">星期五（第 5 組起始）</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="w-full max-w-4xl bg-slate-800 border-2 border-slate-700 rounded-3xl p-8 sm:p-12 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
+    
+    <div id="stepBadge" class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-4 py-1.5 rounded-full text-base sm:text-lg font-bold mb-4 tracking-wider">
+      步驟 1 / 6
+    </div>
+
+    <h1 id="mainAction" class="text-4xl sm:text-6xl font-black text-white mb-4 tracking-tight leading-tight transition-all duration-300">
+      第 1 組 離座洗手 ➔ 抬餐桶
+    </h1>
+
+    <p id="subNotice" class="text-xl sm:text-2xl font-medium text-emerald-400 mb-6 min-h-[36px]">
+      其餘組別在座位安靜等待
+    </p>
+
+    <div class="w-full bg-slate-700/50 border border-slate-600/60 rounded-xl py-3 px-6 text-slate-300 text-base sm:text-lg font-medium flex items-center justify-center gap-2">
+      <span>💡</span>
+      <span><strong>溫馨提醒：</strong>打完菜的同學請回座<b>直接開動</b>，不需等待全班。</span>
+    </div>
+  </main>
+
+  <div class="w-full max-w-4xl flex items-center justify-center gap-4 mt-8">
+    <button id="prevBtn" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-2xl shadow transition flex items-center gap-2">
+      ◀ 上一步
+    </button>
+    <button id="nextBtn" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-900 font-extrabold text-lg py-3.5 px-8 rounded-2xl shadow-lg transition flex items-center gap-2">
+      下一步 ▶
+    </button>
+    <button id="resetBtn" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-300 font-bold py-3.5 px-6 rounded-2xl shadow transition">
+      ↺ 重新開始
+    </button>
+  </div>
+
+  <div class="text-slate-500 text-xs mt-4">
+    鍵盤快捷鍵：[空白鍵 / 右方向鍵] 下一步 ｜ [左方向鍵] 上一步
+  </div>
+
+  <script>
+    const daySelect = document.getElementById('daySelect');
+    const stepBadge = document.getElementById('stepBadge');
+    const mainAction = document.getElementById('mainAction');
+    const subNotice = document.getElementById('subNotice');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let currentStep = 0;
+
+    // 依星期幾計算組別順序 (5 組輪替)
+    function getGroupOrder(day) {
+      const base = [1, 2, 3, 4, 5];
+      const startIndex = (day - 1) % 5;
+      return [...base.slice(startIndex), ...base.slice(0, startIndex)];
+    }
+
+    function getSteps() {
+      const day = parseInt(daySelect.value, 10);
+      const [g1, g2, g3, g4, g5] = getGroupOrder(day);
+
+      return [
+        {
+          badge: "準備階段",
+          action: `第 ${g1} 組 離座洗手 ➔ 抬餐桶 / 就位打菜`,
+          notice: "其他組別請在座位安靜等待"
+        },
+        {
+          badge: "第 1 波取餐",
+          action: `第 ${g2} 組 離座洗手 ➔ 前往排隊打菜`,
+          notice: `第 ${g1} 組打菜就位完畢 ｜ 打完菜者回座直接開動`
+        },
+        {
+          badge: "第 2 波取餐",
+          action: `第 ${g3} 組 離座洗手 ➔ 前往排隊打菜`,
+          notice: `第 ${g2} 組打菜中 ｜ 打完菜者回座直接開動`
+        },
+        {
+          badge: "第 3 波取餐",
+          action: `第 ${g4} 組 離座洗手 ➔ 前往排隊打菜`,
+          notice: `第 ${g3} 組打菜中 ｜ 打完菜者回座直接開動`
+        },
+        {
+          badge: "第 4 波取餐",
+          action: `第 ${g5} 組 離座洗手 ➔ 前往排隊打菜`,
+          notice: `第 ${g4} 組打菜中 ｜ 打完菜者回座直接開動`
+        },
+        {
+          badge: "全班用餐中",
+          action: `全班取餐完畢，專心用餐 🍱`,
+          notice: `12:20 準時收拾 ｜ 打菜組抬餐桶 ｜ 值日生整理餐車`
+        }
+      ];
+    }
+
+    function render() {
+      const steps = getSteps();
+      const s = steps[currentStep];
+
+      stepBadge.textContent = `${s.badge}（${currentStep + 1} / ${steps.length}）`;
+      mainAction.textContent = s.action;
+      subNotice.textContent = s.notice;
+
+      prevBtn.disabled = (currentStep === 0);
+      prevBtn.classList.toggle('opacity-50', currentStep === 0);
+      prevBtn.classList.toggle('cursor-not-allowed', currentStep === 0);
+
+      if (currentStep === steps.length - 1) {
+        nextBtn.textContent = "已完成 ✔";
+        nextBtn.classList.replace('bg-amber-500', 'bg-emerald-500');
+      } else {
+        nextBtn.textContent = "下一步 ▶";
+        nextBtn.classList.replace('bg-emerald-500', 'bg-amber-500');
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      const steps = getSteps();
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        render();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 0) {
+        currentStep--;
+        render();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      currentStep = 0;
+      render();
+    });
+
+    daySelect.addEventListener('change', () => {
+      currentStep = 0;
+      render();
+    });
+
+    // 鍵盤空白鍵 / 方向鍵支援
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowRight') {
+        e.preventDefault();
+        nextBtn.click();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevBtn.click();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

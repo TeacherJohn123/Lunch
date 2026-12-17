@@ -371,7 +371,7 @@ button.reg-cell:active{transform:translateY(1px)}
 /* ============================================================
    午餐電子白板整合看板
    資料層集中在 Store：本機 localStorage 保存，
-   設定同步服務後，登錄模式 PUT、顯示模式輪詢 GET。
+   設定同步服務後，登錄模式 POST、顯示模式輪詢 GET。
    只存座號，不存姓名。
    ============================================================ */
 var SEATS = 29;
@@ -629,9 +629,9 @@ function pushState(){
   pushing=true;
   setSyncStatus("busy","同步中…");
   return fetch(base+"/state",{
-    method:"PUT",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+syncCfg.password},
-    body:JSON.stringify({classId:syncCfg.classId||"X-501",baseVersion:syncCfg.baseVersion,data:state})
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify({classId:syncCfg.classId||"X-501",baseVersion:syncCfg.baseVersion,token:syncCfg.password,data:state})
   }).then(function(r){
     return r.json().catch(function(){return {};}).then(function(body){
       pushing=false;

@@ -45,7 +45,7 @@ header.top{
 }
 .date-box .date{font-size:clamp(1.25rem,2.2vw,1.9rem);font-weight:900;line-height:1.15;white-space:nowrap}
 .date-box .weekday{font-size:clamp(1rem,1.6vw,1.35rem);font-weight:700;color:#bcd7ee;white-space:nowrap}
-.clock{font-size:clamp(2.8rem,6.2vw,5rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clock{font-size:clamp(3.4rem,7.8vw,6.8rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .clock .sec{font-size:.42em;color:#bcd7ee;font-weight:700}
 .top-meta{margin-left:auto;display:flex;gap:clamp(10px,1.6vw,26px);flex-wrap:wrap}
 .meta-item{text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 18px;min-width:118px}
@@ -93,7 +93,7 @@ main.grid{display:grid;grid-template-columns:minmax(400px,5fr) 7fr;gap:14px;alig
 /* flow */
 .flow-now{text-align:center;padding:8px 0 4px}
 .flow-step-name{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:900;color:var(--muted)}
-.flow-big{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:900;line-height:1.15}
+.flow-big{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:900;line-height:1.15;text-wrap:balance}
 .flow-big .grp{color:var(--orange)}
 .flow-desc{font-size:clamp(1.05rem,1.7vw,1.35rem);color:var(--muted);font-weight:700;margin-top:4px}
 .flow-pills{display:flex;gap:6px;margin:14px 0 4px}
@@ -110,36 +110,55 @@ main.grid{display:grid;grid-template-columns:minmax(400px,5fr) 7fr;gap:14px;alig
 .roster-item .seat{font-size:clamp(2rem,3.4vw,3rem);font-weight:900;line-height:1.1}
 .roster-item .seat small{font-size:.45em;color:var(--muted);font-weight:700}
 
-/* speaking */
-.speak-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+/* duty (below speaking reminders) */
+.duty-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.duty-row h2{flex:none}
+.duty-seats{display:flex;gap:10px;flex:1;flex-wrap:wrap;min-width:180px}
+.duty-seat{
+  flex:1;min-width:110px;text-align:center;border-radius:16px;padding:6px 6px 8px;
+  background:var(--chip);border:2px solid var(--navy2);
+}
+.duty-seat .n{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:900;line-height:1.1}
+.duty-seat .n small{font-size:.42em;color:var(--muted);font-weight:700}
+.duty-empty{
+  flex:1;min-width:110px;text-align:center;border-radius:16px;padding:14px 10px;
+  background:var(--chip);border:2px dashed var(--line);color:var(--muted);
+  font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:900;
+}
+
+/* speaking (compact) */
+.speak-card{padding:12px 16px}
+.speak-card .card-head{margin-bottom:6px}
+.speak-card h2{font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.speak-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .seat-cell{
   position:relative;border:2px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:14px;min-height:clamp(72px,8.5vh,88px);padding:0;text-align:center;width:100%;
+  border-radius:11px;min-height:clamp(56px,6.8vh,68px);padding:0;text-align:center;width:100%;
   display:flex;flex-direction:column;overflow:hidden;
 }
 .seat-plus{
-  flex:1;position:relative;width:100%;min-height:44px;background:none;border:0;
-  color:var(--ink);padding:7px 4px 0;font-family:inherit;
+  flex:1;position:relative;width:100%;min-height:32px;background:none;border:0;
+  color:var(--ink);padding:4px 4px 0;font-family:inherit;
 }
-.seat-cell .num{display:block;font-size:clamp(1.4rem,2.2vw,1.95rem);font-weight:900;line-height:1.1;color:var(--ink)}
+.seat-cell .num{display:block;font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:900;line-height:1.1;color:var(--ink)}
 .seat-cell .cnt{
-  position:absolute;top:5px;right:5px;min-width:30px;height:30px;padding:0 7px;border-radius:999px;
-  background:var(--chip);color:var(--muted);font-weight:900;font-size:1.05rem;
+  position:absolute;top:4px;right:4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;
+  background:var(--chip);color:var(--muted);font-weight:900;font-size:.9rem;
   display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
 }
 .seat-cell.lv1{border-color:var(--amber);background:var(--amber-soft)}
 .seat-cell.lv1 .cnt{background:var(--amber);color:#fff}
 .seat-cell.lv2{border-color:var(--red);background:var(--red-soft)}
 .seat-cell.lv2 .cnt{background:var(--red);color:#fff}
-.seat-foot{display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px;min-height:36px}
+.seat-foot{display:flex;justify-content:space-between;align-items:center;padding:0 3px 3px;min-height:29px}
 .seat-cell .minus{
-  width:38px;height:34px;border-radius:10px;flex:none;
+  width:34px;height:26px;border-radius:8px;flex:none;
   border:2px solid var(--line);background:var(--card);color:var(--muted);
-  font-size:1.15rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;
+  font-size:1rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;
 }
-.seat-cell .times{font-size:.85rem;color:var(--muted);font-weight:700;padding-left:5px}
-.speak-total{font-size:1.15rem;font-weight:900}
-.speak-total b{color:var(--red);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.seat-cell .times{font-size:.78rem;color:var(--muted);font-weight:700;padding-left:5px}
+.speak-total{font-size:1rem;font-weight:900}
+.speak-total b{color:var(--red);font-size:1.25rem;font-variant-numeric:tabular-nums}
 
 /* nap / wed */
 .nap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -270,6 +289,7 @@ main.grid{display:grid;grid-template-columns:minmax(400px,5fr) 7fr;gap:14px;alig
 .round-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .round-tab{min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);
   background:var(--card);color:var(--ink);font-weight:800;font-size:.95rem}
+.round-tab.open{border-color:var(--teal);color:var(--teal)}
 .round-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .seat-reg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .reg-cell{border:2px solid var(--line);background:var(--chip);border-radius:14px;color:var(--ink);
@@ -307,6 +327,43 @@ button.reg-cell:active{transform:translateY(1px)}
 .reg-cell.pending .st{color:var(--muted)}
 .reg-cell .dt .overdue{color:var(--red);font-weight:900}
 .reg-cell .dt .decl-note{color:var(--red);font-weight:900}
+/* 每個座號兩格：左格、右格分別是可同時選的兩輪，不用切換頁籤 */
+.dual-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:2px 0 12px}
+.dual-round-summary{font-weight:800;color:var(--muted);font-size:.98rem;line-height:1.45}
+.dual-round-summary b{color:var(--ink)}
+.dual-round-summary .reg-progress{margin:5px 0 0}
+.seat-dual{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:8px}
+.seat-dual-box{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px}
+.seat-dual-box.both-done{border-color:var(--teal)}
+.seat-dual-head{text-align:center;font-size:clamp(1.35rem,2vw,1.7rem);font-weight:900;line-height:1.15;padding:1px 0 5px}
+.seat-dual-head small{font-size:.45em;color:var(--muted);font-weight:700}
+.seat-dual-head .both-mark{font-size:.62em;color:var(--teal);font-weight:900}
+.dual-slots{display:flex;gap:6px}
+.reg-slot{flex:1;min-width:0;border:2px solid var(--line);background:var(--chip);border-radius:11px;color:var(--ink);
+  font-family:inherit;padding:6px 3px 5px;text-align:center;min-height:76px;
+  display:flex;flex-direction:column;justify-content:center;gap:1px}
+button.reg-slot{cursor:pointer}
+button.reg-slot:hover{outline:3px solid var(--amber);outline-offset:1px}
+button.reg-slot:focus-visible{outline:4px solid var(--navy2);outline-offset:2px}
+button.reg-slot:active{transform:translateY(1px)}
+.reg-slot .rl{font-size:.82rem;font-weight:900;color:var(--muted);line-height:1.25}
+.reg-slot .st{font-weight:900;font-size:.98rem;line-height:1.3}
+.reg-slot .dt{font-size:.82rem;font-weight:700;color:var(--muted);line-height:1.3}
+.reg-slot.done{background:var(--teal-soft);border-color:var(--teal)}
+.reg-slot.done .st{color:var(--teal)}
+.reg-slot.today{background:var(--orange-soft);border-color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}
+.reg-slot.today .st{color:var(--orange)}
+.reg-slot.declined{background:var(--red-soft);border-color:var(--red)}
+.reg-slot.declined .st{color:var(--red)}
+.reg-slot.pending .st{color:var(--muted)}
+.history-block{margin-top:16px}
+.history-block .history-title{font-size:1.1rem;font-weight:900;margin-bottom:8px}
+@media (max-width:620px){
+  .dual-summary{grid-template-columns:1fr}
+  .seat-dual{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+  .reg-slot{min-height:72px}
+  .reg-slot .st{font-size:.92rem}
+}
 @media (max-width:980px){.reg-grid{grid-template-columns:1fr}}
 @media (max-width:620px){.seat-reg{grid-template-columns:repeat(3,1fr)}.reg-cell{min-height:80px}}
 
@@ -337,7 +394,6 @@ button.reg-cell:active{transform:translateY(1px)}
     <div class="clock" id="hClock">--:--</div>
     <div class="top-meta">
       <div class="meta-item"><div class="k" id="hSideLabel">本日附餐</div><div class="v" id="hSide">—</div></div>
-      <div class="meta-item"><div class="k">今日值日生</div><div class="v" id="hDuty">未選</div></div>
     </div>
   </header>
 
@@ -413,7 +469,9 @@ function newRound(id){
   for(var i=1;i<=SEATS;i++) entries.push({seat:i,status:"pending",doneDate:null,todayDate:null});
   return {id:id,entries:entries};
 }
-function newTaskState(){return {rounds:[newRound(1)],log:[]};}
+/* 每個座號固定有兩格可選（最新兩輪），所以一開始就同時開第 1、2 輪：
+   提早做完的人可以直接用第 2 輪那一格，不必等老師按開始新一輪。 */
+function newTaskState(){return {rounds:[newRound(1),newRound(2)],log:[]};}
 function defaultRotation(){
   return {schema:2,tidy:newTaskState(),register:newTaskState()};
 }
@@ -451,6 +509,8 @@ function normalizeTask(t){
     r.entries=[];
     for(var i=1;i<=SEATS;i++) r.entries.push(bySeat[i]||{seat:i,status:"pending",doneDate:null,todayDate:null});
   });
+  /* 舊資料只有一輪時，自動補開下一輪，讓每個座號都有兩格可選；原紀錄不動 */
+  if(t.rounds.length===1) t.rounds.push(newRound(t.rounds[0].id+1));
   if(!Array.isArray(t.log)) t.log=[];
   t.log=t.log.filter(function(l){
     return l && /^\d{4}-\d{2}-\d{2}$/.test(l.date||"") && typeof l.text==="string";
@@ -489,18 +549,36 @@ function wedChecksOf(key){
   return Array.isArray(v)?[!!v[0],!!v[1],!!v[2]]:[false,false,false];
 }
 
-/* 手動輪流：目前輪次就是最後一輪，老師按「開始新一輪」才往下開 */
+/* 手動輪流：老師按「開始新一輪」才往下開新輪次。
+   最新兩輪同時可選：有些人提早用到下一輪機會時，
+   上一輪還沒做的人仍可繼續選；再往前的舊輪次才鎖定只能查看。 */
 function currentRound(taskKey){
   var rounds=state.rotation[taskKey].rounds;
   return rounds[rounds.length-1];
+}
+function openRounds(taskKey){
+  return state.rotation[taskKey].rounds.slice(-2);
+}
+function isOpenRound(taskKey,roundId){
+  return openRounds(taskKey).some(function(r){return r.id===roundId;});
+}
+function openRoundsLabel(taskKey){
+  return openRounds(taskKey).map(function(r){return "第 "+r.id+" 輪";}).join("、");
 }
 /* 「今天輪到」只算選取當天；隔天還沒做完，自動回到尚未做，等老師重新選 */
 function effStatus(e){
   if(e.status==="today"&&e.todayDate!==todayKey()) return "pending";
   return e.status;
 }
-function entriesWithStatus(taskKey,status){
-  return currentRound(taskKey).entries.filter(function(e){return effStatus(e)===status;});
+/* 今天輪到的座號跨最新兩輪一起算，主看板合併顯示並標明輪次 */
+function todayEntries(taskKey){
+  var list=[];
+  openRounds(taskKey).forEach(function(r){
+    r.entries.forEach(function(e){
+      if(effStatus(e)==="today") list.push({round:r,entry:e});
+    });
+  });
+  return list;
 }
 function statusLabel(status){
   return {pending:"尚未做",today:"今天輪到",done:"已做過",declined:"不想做"}[status]||"尚未做";
@@ -687,7 +765,7 @@ function flowSteps(day){
   order.forEach(function(gr,i){
     steps.push({name:"第 "+(i+1)+" 波取餐",big:"第 "+gr+" 組取餐",desc:"第 "+serve+" 組打菜中"});
   });
-  steps.push({name:"用餐時間",big:"全班一起用餐",desc:"打菜組回座用餐"});
+  steps.push({name:"用餐時間",big:"全班一起用餐不准離開座位",desc:""});
   return steps;
 }
 
@@ -701,8 +779,6 @@ function renderHeader(){
   var lunch=LUNCH[previewDay];
   document.getElementById("hSideLabel").textContent=isTodayPreview()?"本日附餐":"週"+WD[previewDay]+"附餐（預覽）";
   document.getElementById("hSide").textContent=lunch?lunch.side:"—";
-  var duty=dutyOf(tk);
-  document.getElementById("hDuty").textContent=duty.length?duty.map(function(s){return s+" 號";}).join("、"):"未選";
   document.getElementById("modeBtn").textContent=(mode==="edit")?"切換顯示模式":"切換登錄模式";
   var tabs="";
   for(var d=1;d<=5;d++){
@@ -732,11 +808,25 @@ function renderLeft(){
     '<section class="card"><div class="card-head"><h2>午餐動線'+
       '<span class="sub">星期'+WD[previewDay]+(isTodayPreview()?"（今天）":"（預覽）")+'・第 '+(step+1)+' / 6 步</span></h2></div>'+
       '<div class="flow-now"><div class="flow-step-name">'+esc(cur.name)+'</div>'+
-      '<div class="flow-big">'+big+'</div><div class="flow-desc">'+esc(cur.desc)+'</div></div>'+
+      '<div class="flow-big">'+big+'</div>'+(cur.desc?'<div class="flow-desc">'+esc(cur.desc)+'</div>':"")+'</div>'+
       '<div class="flow-pills">'+pills+'</div>'+flowBtns+'</section>'+
     '<section class="card"><div class="card-head"><h2>今日打菜名單'+
       '<span class="sub">星期'+WD[previewDay]+'・附餐：'+esc(lunch.side)+'</span></h2></div>'+
       '<div class="roster">'+roster+'</div></section>';
+}
+function dutyCard(){
+  var duty=dutyOf(todayKey());
+  var dutyHtml=duty.length
+    ? duty.map(function(s){
+        return '<div class="duty-seat"><div class="n">'+s+'<small> 號</small></div></div>';
+      }).join("")
+    : '<div class="duty-empty">未選</div>';
+  var dutyBtn=(mode==="edit")
+    ? '<button class="btn small" data-action="open-duty">值日生點選</button>'
+    : "";
+  return '<section class="card"><div class="duty-row"><h2>今日值日生'+
+    '<span class="sub">'+fmtKey(todayKey())+'</span></h2>'+
+    '<div class="duty-seats">'+dutyHtml+'</div>'+dutyBtn+'</div></section>';
 }
 function renderSpeaking(){
   var counts=speakingOf(todayKey()), total=0, cells="";
@@ -755,39 +845,46 @@ function renderSpeaking(){
         '<div class="seat-foot"><span class="times">次</span></div></div>';
     }
   }
-  return '<section class="card"><div class="card-head"><h2>說話提醒'+
+  return '<section class="card speak-card"><div class="card-head"><h2>說話提醒'+
     '<span class="sub">點座號 +1 次</span></h2>'+
     '<span class="speak-total">今日總次數 <b>'+total+'</b></span>'+
     (mode==="edit"?'<button class="btn small" data-action="speak-clear">今日歸零</button>':"")+
     '</div><div class="speak-grid">'+cells+'</div></section>';
 }
 function napCard(taskKey){
-  var label=TASKS[taskKey].label, round=currentRound(taskKey);
-  /* 主看板只顯示今天輪到、尚未完成的座號；已做過的只留在下方登記表 */
-  var todayList=entriesWithStatus(taskKey,"today");
+  var label=TASKS[taskKey].label;
+  var open=openRounds(taskKey);
+  /* 主看板合併顯示最新兩輪今天輪到、尚未完成的座號，並標明各自輪次；
+     已做過的只留在下方登記表 */
+  var todayList=todayEntries(taskKey);
   var seatsHtml="";
-  todayList.forEach(function(e){
-    var actions="";
+  todayList.forEach(function(item){
+    var e=item.entry, round=item.round, actions="";
     if(mode==="edit"){
       actions='<div class="nap-actions">'+
         '<button class="btn small teal" data-action="nap-complete" data-task="'+taskKey+'" data-round="'+round.id+'" data-seat="'+e.seat+'">完成</button>'+
         '<button class="btn small" data-action="nap-decline" data-task="'+taskKey+'" data-round="'+round.id+'" data-seat="'+e.seat+'">不想做</button></div>';
     }
     seatsHtml+='<div class="nap-seat"><div class="n">'+e.seat+'<small> 號</small></div>'+
-      '<div class="state">★ 今天輪到</div>'+actions+'</div>';
+      '<div class="state">★ 今天輪到・第 '+round.id+' 輪</div>'+actions+'</div>';
   });
   if(!seatsHtml){
     seatsHtml='<div class="nap-empty">尚未選</div>';
   }
   var hint="";
   if(mode==="edit" && !todayList.length){
-    hint='<div class="nap-hint">到下方「午休輪流登記表」點座號，選「今天輪到」；'+
+    hint='<div class="nap-hint">到下方「午休輪流登記表」點座號的格子，選「今天輪到」；'+
+      '每號兩格（第 '+open[0].id+'、'+open[1].id+' 輪）可同時選，'+
       '建議每天 '+TASKS[taskKey].perDay+' 人，可依實際情況多選。</div>';
   }else if(mode==="edit" && todayList.length){
-    hint='<div class="nap-hint">做完後點「完成」，座號會從這裡消失，紀錄保留在下方登記表。</div>';
+    hint='<div class="nap-hint">做完後點「完成」，座號會從這裡消失，紀錄保留在下方登記表'+
+      (open.length>1?'（兩輪的紀錄分開記）':'')+'。</div>';
   }
+  var sub=(open.length>1)
+    ? '今天・第 '+open[0].id+'、'+open[1].id+' 輪同時進行'
+    : '今天・第 '+open[0].id+' 輪';
   return '<section class="card"><div class="card-head"><h2>'+label+
-    '<span class="sub">今天・第 '+round.id+' 輪</span></h2></div>'+
+    '<span class="sub">'+sub+'</span></h2></div>'+
     '<div class="nap-seats">'+seatsHtml+'</div>'+hint+'</section>';
 }
 function wedCard(){
@@ -812,66 +909,107 @@ function renderRight(){
   }else{
     bottom='<div class="nap-grid">'+napCard("tidy")+napCard("register")+'</div>';
   }
-  document.getElementById("rightCol").innerHTML=renderSpeaking()+bottom;
+  document.getElementById("rightCol").innerHTML=renderSpeaking()+dutyCard()+bottom;
 }
 
 /* ---------- rotation register (page bottom, both modes) ---------- */
-function regCard(taskKey){
-  var t=state.rotation[taskKey], cur=currentRound(taskKey);
-  var viewId=rotationView[taskKey];
-  var round=null;
-  t.rounds.forEach(function(r){ if(r.id===viewId) round=r; });
-  if(!round) round=cur;
-  var viewingCurrent=(round.id===cur.id);
+function roundCounts(round){
   var counts={pending:0,today:0,done:0,declined:0};
   round.entries.forEach(function(e){ counts[effStatus(e)]++; });
-  var tabs=t.rounds.map(function(r){
-    var label="第 "+r.id+" 輪"+(r.id===cur.id?"（目前）":"");
-    return '<button class="round-tab'+(r.id===round.id?" on":"")+'" data-action="rotation-round" '+
-      'data-task="'+taskKey+'" data-round="'+r.id+'" aria-pressed="'+(r.id===round.id)+'">'+label+'</button>';
+  return counts;
+}
+/* 每個座號的其中一格：對應一輪，點按選該輪狀態 */
+function regSlotHtml(taskKey,round,e,editable){
+  var eff=effStatus(e), st, dt="";
+  if(eff==="done"){
+    st="✓ 已做過";
+    if(e.doneDate){ var d=parseKey(e.doneDate); dt=(d.getMonth()+1)+"/"+d.getDate()+" 完成"; }
+    else dt="已完成";
+  }else if(eff==="today"){
+    st="★ 今天輪到"; dt="今天";
+  }else if(eff==="declined"){
+    st="不想做"; dt="已註記";
+  }else{
+    st="尚未做";
+  }
+  var inner='<div class="rl">第 '+round.id+' 輪</div>'+
+    '<div class="st">'+st+'</div>'+(dt?'<div class="dt">'+dt+'</div>':"");
+  if(editable){
+    return '<button type="button" class="reg-slot '+eff+'" data-action="reg-cell" data-task="'+taskKey+
+      '" data-round="'+round.id+'" data-seat="'+e.seat+'" aria-label="'+TASKS[taskKey].label+' '+e.seat+
+      ' 號第 '+round.id+' 輪那一格，目前'+statusLabel(eff)+'，點按選擇狀態">'+inner+'</button>';
+  }
+  return '<div class="reg-slot '+eff+'">'+inner+'</div>';
+}
+/* 已結束的舊輪次：唯讀單格表，保留查看 */
+function historyCellsHtml(round){
+  return round.entries.map(function(e){
+    var eff=effStatus(e), st, dt="";
+    if(eff==="done"){ st="✓ 已做過"; dt=e.doneDate?fmtKey(e.doneDate)+" 完成":"已完成"; }
+    else if(eff==="today"){ st="★ 今天輪到"; dt="今天 "+fmtKey(e.todayDate||todayKey()); }
+    else if(eff==="declined"){ st="不想做"; dt="已註記"; }
+    else{ st="尚未做"; }
+    return '<div class="reg-cell '+eff+'"><div class="n">'+e.seat+'<small> 號</small></div>'+
+      '<div class="st">'+st+'</div>'+(dt?'<div class="dt">'+dt+'</div>':"")+'</div>';
   }).join("");
-  var editable=(mode==="edit"&&viewingCurrent);
-  var cells=round.entries.map(function(e){
-    var eff=effStatus(e), cls=eff, st, dt="";
-    if(eff==="done"){
-      st="✓ 已做過";
-      dt=e.doneDate?fmtKey(e.doneDate)+" 完成":"已完成";
-    }else if(eff==="today"){
-      st="★ 今天輪到"; dt="今天 "+fmtKey(e.todayDate||todayKey());
-    }else if(eff==="declined"){
-      st="不想做"; dt="已註記";
-    }else{
-      st="尚未做";
-    }
-    var inner='<div class="n">'+e.seat+'<small> 號</small></div>'+
-      '<div class="st">'+st+'</div>'+(dt?'<div class="dt">'+dt+'</div>':"");
-    if(editable){
-      return '<button type="button" class="reg-cell '+cls+'" data-action="reg-cell" data-task="'+taskKey+
-        '" data-round="'+round.id+'" data-seat="'+e.seat+'" aria-label="'+TASKS[taskKey].label+'第 '+round.id+
-        ' 輪 '+e.seat+' 號，目前'+statusLabel(eff)+'，點按選擇狀態">'+inner+'</button>';
-    }
-    return '<div class="reg-cell '+cls+'">'+inner+'</div>';
+}
+function regCard(taskKey){
+  var t=state.rotation[taskKey];
+  var open=openRounds(taskKey); /* 最新兩輪 = 每個座號的兩格 */
+  var editable=(mode==="edit");
+  var summaries=open.map(function(round){
+    var counts=roundCounts(round);
+    var pct=Math.round(counts.done/SEATS*100);
+    return '<div class="dual-round-summary"><b>第 '+round.id+' 輪</b> 已做 <b>'+counts.done+' / '+SEATS+
+      ' 人</b>・今天輪到 <b>'+counts.today+' 人</b>・尚未做 <b>'+counts.pending+' 人</b>・不想做 <b>'+
+      counts.declined+' 人</b>'+
+      '<div class="reg-progress" role="progressbar" aria-valuenow="'+counts.done+'" aria-valuemin="0" aria-valuemax="'+SEATS+
+      '" aria-label="'+TASKS[taskKey].label+'第 '+round.id+' 輪已完成 '+counts.done+' 人"><i style="width:'+pct+'%"></i></div></div>';
   }).join("");
-  var pct=Math.round(counts.done/SEATS*100);
+  var boxes="";
+  for(var seat=1;seat<=SEATS;seat++){
+    var slots=open.map(function(round){
+      return regSlotHtml(taskKey,round,round.entries[seat-1],editable);
+    }).join("");
+    var bothDone=open.every(function(round){
+      return effStatus(round.entries[seat-1])==="done";
+    });
+    boxes+='<div class="seat-dual-box'+(bothDone?" both-done":"")+'">'+
+      '<div class="seat-dual-head">'+seat+'<small> 號</small>'+
+      (bothDone?' <span class="both-mark">✓✓ 兩輪都做過</span>':"")+'</div>'+
+      '<div class="dual-slots">'+slots+'</div></div>';
+  }
+  var editHint=(mode==="edit")
+    ? '<div class="reg-summary">每個座號有兩格：左格是第 '+open[0].id+' 輪、右格是第 '+open[1].id+
+      ' 輪，點任一格選「今天輪到／已做過／不想做／尚未做」，不用切換頁籤；建議每天 '+
+      TASKS[taskKey].perDay+' 人，可依實際情況多選。</div>'
+    : '<div class="reg-summary">每個座號有兩格：左格是第 '+open[0].id+' 輪、右格是第 '+open[1].id+' 輪。</div>';
+  /* 更舊的輪次收在下方，點頁籤唯讀查看 */
+  var history=t.rounds.filter(function(r){ return !isOpenRound(taskKey,r.id); });
+  var historyHtml="";
+  if(history.length){
+    var viewRound=null;
+    history.forEach(function(r){ if(r.id===rotationView[taskKey]) viewRound=r; });
+    var tabs=history.map(function(r){
+      return '<button class="round-tab'+(viewRound&&r.id===viewRound.id?" on":"")+'" data-action="rotation-round" '+
+        'data-task="'+taskKey+'" data-round="'+r.id+'" aria-pressed="'+(!!viewRound&&r.id===viewRound.id)+
+        '">第 '+r.id+' 輪（已結束）</button>';
+    }).join("");
+    historyHtml='<div class="history-block"><div class="history-title">舊輪次（只能查看）</div>'+
+      '<div class="round-tabs">'+tabs+'</div>'+
+      (viewRound
+        ? '<div class="reg-summary">第 '+viewRound.id+' 輪已結束，只能查看，不能再選。</div>'+
+          '<div class="seat-reg">'+historyCellsHtml(viewRound)+'</div>'
+        : "")+'</div>';
+  }
   var newRoundBtn=(mode==="edit")
     ? '<div class="reg-card-actions"><button class="btn small" data-action="start-new-round" data-task="'+taskKey+'">開始新一輪</button></div>'
     : "";
-  var editHint="";
-  if(mode==="edit"&&viewingCurrent){
-    editHint='<div class="reg-summary">點任一座號格，選「今天輪到／已做過／不想做／尚未做」。建議每天 '+
-      TASKS[taskKey].perDay+' 人，可依實際情況多選。</div>';
-  }else if(mode==="edit"&&!viewingCurrent){
-    editHint='<div class="reg-summary">這是舊輪次，只能查看；要修改請切回第 '+cur.id+' 輪（目前）。</div>';
-  }
   return '<section class="card reg-card"><div class="card-head"><h2>'+TASKS[taskKey].label+
-    ' <span class="round-tag">第 '+round.id+' 輪'+(viewingCurrent?"":"（查看舊輪次，目前第 "+cur.id+" 輪）")+'</span>'+
+    ' <span class="round-tag">第 '+open[0].id+'、'+open[1].id+' 輪・每號兩格</span>'+
     '<span class="sub">建議每天 '+TASKS[taskKey].perDay+' 人</span></h2>'+newRoundBtn+'</div>'+
-    '<div class="reg-summary">已做 <b>'+counts.done+' / '+SEATS+' 人</b>・今天輪到 <b>'+counts.today+' 人</b>'+
-    '・尚未做 <b>'+counts.pending+' 人</b>・不想做 <b>'+counts.declined+' 人</b></div>'+
-    '<div class="reg-progress" role="progressbar" aria-valuenow="'+counts.done+'" aria-valuemin="0" aria-valuemax="'+SEATS+
-    '" aria-label="'+TASKS[taskKey].label+'第 '+round.id+' 輪已完成 '+counts.done+' 人"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="round-tabs">'+tabs+'</div>'+editHint+
-    '<div class="seat-reg">'+cells+'</div></section>';
+    '<div class="dual-summary">'+summaries+'</div>'+editHint+
+    '<div class="seat-dual">'+boxes+'</div>'+historyHtml+'</section>';
 }
 function renderRotationBoard(){
   var legend='<div class="legend" aria-label="狀態圖例">'+
@@ -880,8 +1018,8 @@ function renderRotationBoard(){
     '<span class="legend-item"><span class="legend-swatch declined"></span>不想做（已註記）</span>'+
     '<span class="legend-item"><span class="legend-swatch pending"></span>尚未做</span></div>';
   var sub=(mode==="edit")
-    ? "不依座號預排；點座號格手動選今天輪到、已做過或不想做"
-    : "目前這一輪誰做過、誰還沒做，一眼看清；點上方輪次可查舊紀錄";
+    ? "不依座號預排；每個座號有兩格（最新兩輪），點任一格手動選今天輪到、已做過或不想做"
+    : "每個座號有兩格（最新兩輪）；誰做過、誰還沒做，一眼看清";
   document.getElementById("rotationBoard").innerHTML=
     '<div class="rotation-head"><h2>午休輪流登記表</h2>'+
     '<span class="sub">'+sub+'</span>'+
@@ -974,9 +1112,16 @@ function renderRegEntryPanel(){
   }).join("");
   var currentText=statusLabel(eff)+
     ((eff==="done"&&e.doneDate)?"（"+fmtKey(e.doneDate)+" 完成）":"");
+  var otherNote="";
+  openRounds(taskKey).forEach(function(r){
+    if(r.id===roundId) return;
+    var oe=r.entries[seat-1];
+    if(oe) otherNote='<br>另一格（第 '+r.id+' 輪）目前：<b>'+statusLabel(effStatus(oe))+
+      ((effStatus(oe)==="done"&&oe.doneDate)?"（"+fmtKey(oe.doneDate)+" 完成）":"")+'</b>';
+  });
   openPanel("reg-entry",
-    panelHead(TASKS[taskKey].label+"・"+seat+" 號")+
-    '<p class="reg-current-note">第 '+roundId+' 輪・目前狀態：<b>'+currentText+'</b><br>點下方選項直接套用。</p>'+
+    panelHead(TASKS[taskKey].label+"・"+seat+" 號・第 "+roundId+" 輪那一格")+
+    '<p class="reg-current-note">這一格目前狀態：<b>'+currentText+'</b>'+otherNote+'<br>點下方選項直接套用，只改第 '+roundId+' 輪這一格，另一格不受影響。</p>'+
     '<div class="reg-option-list">'+opts+'</div>',true);
 }
 function renderRotationLogPanel(){
@@ -987,7 +1132,7 @@ function renderRotationLogPanel(){
           return '<li><span class="d">'+fmtKey(l.date)+'</span>'+esc(l.text)+'</li>';
         }).join("")+'</ul>'
       : '<p class="note">尚無註記紀錄。</p>';
-    return '<h3>'+TASKS[taskKey].label+'（目前第 '+currentRound(taskKey).id+' 輪）</h3>'+body;
+    return '<h3>'+TASKS[taskKey].label+'（'+openRoundsLabel(taskKey)+'同時可選）</h3>'+body;
   }).join("");
   openPanel("rotation-log",panelHead("午休輪流註記紀錄")+
     '<p class="note">老師在下方表格手動選按的紀錄，最新在最上面。</p>'+sections);
@@ -1043,37 +1188,47 @@ function setEntryMark(taskKey,roundId,seat,status){
     logNote(taskKey,"第 "+roundId+" 輪 "+seat+" 號標記為「"+statusLabel(status)+"」");
   });
   if(!changed){
-    toast(seat+" 號已經是「"+statusLabel(status)+"」");
+    toast(seat+" 號第 "+roundId+" 輪已經是「"+statusLabel(status)+"」");
     return;
   }
   if(status==="today"){
-    var n=entriesWithStatus(taskKey,"today").length;
-    toast(seat+" 號已選為今天輪到"+TASKS[taskKey].label+"（目前共 "+n+" 人）");
+    var list=todayEntries(taskKey);
+    var dup=list.filter(function(item){
+      return item.entry.seat===seat&&item.round.id!==roundId;
+    });
+    if(dup.length){
+      toast("注意："+seat+" 號今天已在第 "+dup[0].round.id+" 輪被選，現在第 "+roundId+
+        " 輪也選了，今天會同時出現兩次",true,8000);
+    }else{
+      toast(seat+" 號已選為今天輪到"+TASKS[taskKey].label+"第 "+roundId+" 輪（兩輪今天共 "+list.length+" 人）");
+    }
   }else if(status==="done"){
-    toast(seat+" 號已標記已做過"+TASKS[taskKey].label+"（"+fmtKey(todayKey())+"）");
+    toast(seat+" 號已標記已做過"+TASKS[taskKey].label+"第 "+roundId+" 輪（"+fmtKey(todayKey())+"）");
   }else if(status==="declined"){
-    toast(seat+" 號已註記不想做"+TASKS[taskKey].label);
+    toast(seat+" 號已註記不想做"+TASKS[taskKey].label+"第 "+roundId+" 輪");
   }else{
-    toast(seat+" 號已回到尚未做");
+    toast(seat+" 號第 "+roundId+" 輪已回到尚未做");
   }
 }
 function startNewRound(taskKey){
   var cur=currentRound(taskKey);
   var counts={pending:0,today:0,done:0,declined:0};
   cur.entries.forEach(function(e){ counts[effStatus(e)]++; });
+  var nextId=cur.id+1;
   confirmDialog("開始新一輪："+TASKS[taskKey].label,
-    "目前第 "+cur.id+" 輪（已做 "+counts.done+" 人、今天輪到 "+counts.today+
-    " 人、不想做 "+counts.declined+" 人、尚未做 "+counts.pending+
-    " 人）會保留下來可查；新一輪全部回到「尚未做」，由老師重新手動選。確定開始新一輪嗎？",
+    "將開啟第 "+nextId+" 輪，全部回到「尚未做」。登記表每個座號的兩格將改為第 "+cur.id+"、"+nextId+
+    " 輪可同時選：提早做完的人可先用第 "+nextId+" 輪那一格，還沒做第 "+cur.id+
+    " 輪的人照樣能選左格。第 "+(cur.id-1)+" 輪將結束，只能在登記表下方「舊輪次」查看。"+
+    "目前第 "+cur.id+" 輪（已做 "+counts.done+" 人、今天輪到 "+counts.today+" 人、不想做 "+
+    counts.declined+" 人、尚未做 "+counts.pending+" 人）紀錄不變。確定開始新一輪嗎？",
     "開始新一輪",function(){
-      var nextId=cur.id+1;
       mutate(function(){
         state.rotation[taskKey].rounds.push(newRound(nextId));
-        logNote(taskKey,"開始第 "+nextId+" 輪，全部回到尚未做");
+        logNote(taskKey,"開始第 "+nextId+" 輪，每號兩格改為第 "+cur.id+"、"+nextId+" 輪同時可選");
       });
       rotationView[taskKey]=null;
       closePanel(); renderAll();
-      toast(TASKS[taskKey].label+"已開始第 "+nextId+" 輪，全部尚未做");
+      toast(TASKS[taskKey].label+"已開始第 "+nextId+" 輪；每號兩格改為第 "+cur.id+"、"+nextId+" 輪可同時選");
     });
 }
 function replaceState(newState,msg){
@@ -1113,7 +1268,7 @@ var actions={
   },
   "rotation-round":function(el){
     var task=el.dataset.task, rid=+el.dataset.round;
-    rotationView[task]=(rid===currentRound(task).id)?null:rid;
+    rotationView[task]=(rotationView[task]===rid)?null:rid;
     renderRotationBoard();
   },
   "toggle-mode":function(){ setMode(mode==="edit"?"display":"edit"); },
@@ -1160,8 +1315,8 @@ var actions={
   "reg-cell":function(el){
     if(mode!=="edit") return;
     var task=el.dataset.task, roundId=+el.dataset.round;
-    if(roundId!==currentRound(task).id){
-      toast("舊輪次只能查看，請切回目前輪次再修改",true);
+    if(!isOpenRound(task,roundId)){
+      toast("這一輪已結束，只能查看；可選的是"+openRoundsLabel(task),true);
       return;
     }
     selectedRegEntry={task:task,roundId:roundId,seat:+el.dataset.seat};
